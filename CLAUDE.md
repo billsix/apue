@@ -46,7 +46,7 @@ longer a byte-faithful transcription of the book.
 
 ## Build / container workflow
 
-Fedora-44 + podman, the usual family template. `make` targets:
+Fedora-45 + podman, the usual family template. `make` targets:
 
 - `make help` *(default)* — list the documented targets.
 - `make image` — build the image (`apue`); compiles musl-clang from source, then

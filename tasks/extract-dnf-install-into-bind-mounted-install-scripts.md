@@ -53,8 +53,8 @@ The same image, with package installation readable and runnable outside a contai
       apue -c 'rpm -qa | sort' > before.txt` (under `tasks/adhoc/<this slug>/`). Build once with
       `USE_EMACS=1` and once with `USE_EMACS=0` if both are to be compared.
 - [ ] **`entrypoint/01-install-base.sh`:** the 21-package list, one per line, sorted. Guard
-      `command -v dnf` and fail loudly without it. Decide the `--skip-unavailable` question below
-      before copying that flag across.
+      `command -v dnf` and fail loudly without it. **No `--skip-unavailable`** (decided, see
+      Notes): fix or remove each name the build then reports as missing.
 - [ ] **`entrypoint/02-install-emacs.sh`:** `dnf install -y emacs`. The `if [ "$USE_EMACS" = "1" ]`
       stays in the `Dockerfile`.
 - [ ] **`Dockerfile`:** keep in the first `RUN` the `tsflags` edit, `keepcache`, `dnf upgrade -y` and
@@ -75,12 +75,11 @@ The same image, with package installation readable and runnable outside a contai
 
 - `tsflags` must be changed before the base install, or the man pages the book's exercises use are
   not installed. A bare-host user does not need that edit, which is why it stays in the `Dockerfile`.
+- **`--skip-unavailable` is dropped** (William Emerison Six <billsix@gmail.com>, 2026-11-27). The flag
+  hides a package name that no longer exists (the list includes `ps`, which may be one). Without it
+  the build names each missing package; correct the name or remove it, and use the `rpm -qa`
+  comparison to confirm nothing that was really installed went missing.
 - Related open task: `tasks/minimal-nested-image.md`. If it adds a lean-image flag, the flag selects
   which group scripts run; it does not go inside them.
 
 ## Open questions
-
-1. `dnf install --skip-unavailable` hides a package name that no longer exists (the list includes
-   `ps`, which may be such a name). Keep the flag as it is, or drop it and fix whatever the build then
-   reports as missing? Recommendation: drop it, using the `rpm -qa` comparison to confirm nothing
-   that was actually installed goes missing.
