@@ -115,6 +115,9 @@ to `tasks/archive/<YYYY>/<MM>/<DD>/`. The modernization design docs (header
 inlining, Meson port, musl-clang warning suppression — all done) live under
 `tasks/archive/2026/05/04/`.
 
+Also proposed: `tasks/extract-dnf-install-into-bind-mounted-install-scripts.md` — move the inline
+`dnf install` lists into host-runnable `entrypoint/0N-install-*.sh` scripts, bind-mounted at build.
+
 In flight: `tasks/modernization-parity-with-gltron.md` (proposed) — the gap list bringing apue to
 parity with gltron's 2026-10-17 C sweep (double-`const`, `-Wpedantic`/`-Wsign-conversion`, a gcc
 build lane, `[[nodiscard]]`/`[[fallthrough]]`, remaining `sprintf`, cppcheck in lint.sh); and
