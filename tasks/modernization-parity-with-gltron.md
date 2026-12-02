@@ -7,8 +7,11 @@ gap 5 `[[nodiscard]]` on `path_alloc`; gap 6 the 4 `sprintf`→`snprintf` (`db/d
 needs a maintainer decision:** gap 2/3 the `-Wsign-conversion`/`-Wpedantic` warning flags (the
 deferred "count-first" pass) + a gcc build lane; `[[fallthrough]]` where intentional fall-throughs
 exist; gap 4 the sanitizer gate is its own task (`tasks/add-sanitizer-gate.md`).
+
 **Priority:** 6
+
 **Difficulty:** 4
+
 **Created:** 2026-10-17 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

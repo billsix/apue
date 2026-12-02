@@ -5,7 +5,9 @@
 `github.com/billsix/runClaudeInContainer:tasks/reference/c-coding-standard.md`, with each program's runtime behavior preserved. The tree
 compiles **warning-clean** at `warning_level=2` + targeted flags + **`-Werror`**, and the 8 wired
 `meson test` cases pass. `musl/` was out of scope throughout.
+
 **Priority:** 7 **Difficulty:** 8
+
 **Created:** 2026-10-15 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-16
 
 ## BLUF

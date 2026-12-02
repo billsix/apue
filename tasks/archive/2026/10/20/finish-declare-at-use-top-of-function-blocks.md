@@ -1,8 +1,11 @@
 # Finish declare-at-use: move the leftover top-of-function declaration blocks
 
 **Status:** done 2026-10-20 (both passes; verified) — staged, awaiting the maintainer's commit, then archive
+
 **Priority:** 5
+
 **Difficulty:** 4 (mechanical per-site, but behavior-preserving; needs a warning-clean rebuild per file)
+
 **Created:** 2026-10-20 (William Emerison Six <billsix@gmail.com>: "in [apue], look at daemonize,
 there's a lot of variables declared at the top, and not made local, nor bracketed scope. It could
 really use that … add a task to apue to fix that and anything else that looks like it")

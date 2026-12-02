@@ -1,12 +1,17 @@
 # (Question) Should the example binaries be installed onto PATH?
 
 **Status:** blocked
+
 **Priority:** 8
+
 **Difficulty:** 2
+
 **Started:** 2026-08-27 (William Emerison Six <billsix@gmail.com>)
+
 **Blocked on:** maintainer answers the single Open question below. **This task may be DROPPED** — the
 literal question the bullet asked is already answered "no problem"; it only survives as a task if the
 maintainer actually wants the *opposite* (examples on PATH) as a feature.
+
 **Recheck:** the Open question below is answered (maintainer-gated; `/recheck-blocked` surfaces it).
 
 ## Goal

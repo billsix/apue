@@ -4,8 +4,11 @@
 (`ae8c6a7 "added emacs packages"`) and the maintainer confirmed LSP works in a live Emacs ("I think
 port-emacs-lsp-from-craft works"). `--query-driver` alone resolved the musl headers — the `-isystem`
 fallback (Open question 1) was not needed.
+
 **Priority:** 5
+
 **Difficulty:** 4 (mostly mechanical copy + path edits; the one real unknown is clangd vs. the musl-clang wrapper — see step 4)
+
 **Created:** 2026-10-20 (William Emerison Six <billsix@gmail.com>: "make a task to port emacs lsp
 into apue, like it's done in Craft, with LSP, makefile target for 'make update-emacs-packages' etc")
 **Open questions resolved** 2026-10-20 (William Emerison Six <billsix@gmail.com>): (1) lsp-mode +

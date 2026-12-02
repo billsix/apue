@@ -1,8 +1,11 @@
 # Fix the implicit narrowing and sign conversions in apue.3e
 
 **Status:** proposed — needs go-ahead; open questions below
+
 **Priority:** 5
+
 **Difficulty:** 4
+
 **Created:** 2026-12-02 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

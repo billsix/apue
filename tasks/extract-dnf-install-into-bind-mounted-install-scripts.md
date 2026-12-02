@@ -1,8 +1,11 @@
 # Extract the inline `dnf install` into host-runnable install scripts, bind-mounted at build
 
 **Status:** proposed — needs go-ahead
+
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Created:** 2026-11-27 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF
