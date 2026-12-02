@@ -33,7 +33,8 @@ so clarity/safety only, no churn for its own sake.
    `-Wshadow -Wvla -Wstrict-prototypes -Wold-style-definition -Wwrite-strings -Wformat=2`. Missing
    vs gltron: **`-Wpedantic`**, **`-Wsign-conversion`** (explicitly deferred at `meson.build:26`
    "held back until a count-first pass" — gltron turned it on with boundary casts), and clang-only
-   **`-Wshorten-64-to-32` / `-Wimplicit-int-conversion`**. Do the count-first pass, then enable.
+   **`-Wshorten-64-to-32` / `-Wimplicit-int-conversion`**. Do the count-first pass, then enable. The pass
+   was done 2026-12-02 and the fix is its own task: `tasks/fix-narrowing-conversions.md`.
 3. **Dual-compiler build — GAP.** apue builds **clang-only** (musl-clang on Linux, system clang on
    macOS); gcc is installed in the Dockerfile but has no build lane, so apue is not proven
    gcc-`-Werror`-clean. gltron builds clean under both. Add a gcc lane (or document why not —
