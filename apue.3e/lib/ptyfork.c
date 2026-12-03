@@ -7,7 +7,9 @@
 
 #include "apue.h"
 
-pid_t pty_fork(int *ptrfdm, char *slave_name, int slave_namesz,
+pid_t pty_fork(int *ptrfdm,
+               char *slave_name,
+               int slave_namesz,
                const struct termios *slave_termios,
                const struct winsize *slave_winsize) {
     char pts_name[20];

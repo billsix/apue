@@ -108,7 +108,9 @@ static void err_doit(int errnoflag, int error, const char *fmt, va_list ap) {
 
     vsnprintf(buf, MAXLINE - 1, fmt, ap);
     if (errnoflag) {
-        snprintf(buf + strlen(buf), MAXLINE - strlen(buf) - 1, ": %s",
+        snprintf(buf + strlen(buf),
+                 MAXLINE - strlen(buf) - 1,
+                 ": %s",
                  strerror(error));
     }
     snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "\n");

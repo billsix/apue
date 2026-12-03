@@ -37,7 +37,10 @@ int main(int argc, char *argv[]) {
         err_quit("getaddrinfo error: %s", gai_strerror(err));
     }
     for (struct addrinfo *aip = ailist; aip != nullptr; aip = aip->ai_next) {
-        int sockfd = connect_retry(aip->ai_family, SOCK_STREAM, 0, aip->ai_addr,
+        int sockfd = connect_retry(aip->ai_family,
+                                   SOCK_STREAM,
+                                   0,
+                                   aip->ai_addr,
                                    aip->ai_addrlen);
         if (sockfd < 0) {
             err = errno;

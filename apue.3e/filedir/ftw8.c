@@ -113,7 +113,9 @@ dopath(Myfunc *func) {
         if (strcmp(dirp->d_name, ".") == 0 || strcmp(dirp->d_name, "..") == 0) {
             continue; /* ignore dot and dot-dot */
         }
-        snprintf(&fullpath[n], pathlen - n, "%s",
+        snprintf(&fullpath[n],
+                 pathlen - n,
+                 "%s",
                  dirp->d_name); /* append name after "/" */
         ret = dopath(func);     /* recursive */
         if (ret != 0) {

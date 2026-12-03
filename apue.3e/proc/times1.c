@@ -41,7 +41,8 @@ static void do_cmd(const char *cmd) /* execute and time the "cmd" */
     pr_exit(status);
 }
 
-static void pr_times(clock_t real, const struct tms *tmsstart,
+static void pr_times(clock_t real,
+                     const struct tms *tmsstart,
                      const struct tms *tmsend) {
     static long clktck = 0;
 

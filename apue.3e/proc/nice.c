@@ -52,7 +52,8 @@ int main(int argc, char *argv[]) {
     } else if (pid == 0) { /* child */
         s = "child";
         printf("current nice value in child is %d, adjusting by %d\n",
-               nice(0) + nzero, adj);
+               nice(0) + nzero,
+               adj);
         errno = 0;
         const int ret = nice(adj);
         if (ret == -1 && errno != 0) {

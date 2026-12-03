@@ -7,9 +7,13 @@
 
 void handle_request(char *buf, int nread, int clifd, uid_t uid) {
     if (buf[nread - 1] != 0) {
-        snprintf(errmsg, MAXLINE - 1,
-                 "request from uid %d not null terminated: %*.*s\n", uid, nread,
-                 nread, buf);
+        snprintf(errmsg,
+                 MAXLINE - 1,
+                 "request from uid %d not null terminated: %*.*s\n",
+                 uid,
+                 nread,
+                 nread,
+                 buf);
         send_err(clifd, -1, errmsg);
         return;
     }
@@ -24,7 +28,10 @@ void handle_request(char *buf, int nread, int clifd, uid_t uid) {
 
     int newfd = open(pathname, oflag);
     if (newfd < 0) {
-        snprintf(errmsg, MAXLINE - 1, "can't open %s: %s\n", pathname,
+        snprintf(errmsg,
+                 MAXLINE - 1,
+                 "can't open %s: %s\n",
+                 pathname,
                  strerror(errno));
         send_err(clifd, -1, errmsg);
         log_msg(errmsg);

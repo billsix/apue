@@ -25,7 +25,11 @@ int main(void) {
         printf(
             "globval = %d, autoval = %d, regival = %d,"
             " volaval = %d, statval = %d\n",
-            globval, autoval, regival, volaval, statval);
+            globval,
+            autoval,
+            regival,
+            volaval,
+            statval);
         exit(0);
     }
 
@@ -47,7 +51,11 @@ static void f1(int i, int j, int k, int l) {
     printf(
         "globval = %d, autoval = %d, regival = %d,"
         " volaval = %d, statval = %d\n",
-        globval, i, j, k, l);
+        globval,
+        i,
+        j,
+        k,
+        l);
     f2();
 }
 

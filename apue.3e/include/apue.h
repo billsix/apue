@@ -65,8 +65,10 @@ ssize_t readn(int, void *, size_t);        /* {Prog readn_writen} */
 ssize_t writen(int, const void *, size_t); /* {Prog readn_writen} */
 
 int fd_pipe(int *); /* {Prog sock_fdpipe} */
-int recv_fd(int, ssize_t (*func)(int, const void *,
-                                 size_t));       /* {Prog recvfd_sockets} */
+int recv_fd(int,
+            ssize_t (*func)(int,
+                            const void *,
+                            size_t));            /* {Prog recvfd_sockets} */
 int send_fd(int, int);                           /* {Prog sendfd_sockets} */
 int send_err(int, int, const char *);            /* {Prog senderr} */
 int serv_listen(const char *);                   /* {Prog servlisten_sockets} */
@@ -83,7 +85,10 @@ struct termios *tty_termios(void); /* {Prog raw} */
 int ptym_open(char *, int);  /* {Prog ptyopen} */
 int ptys_open(const char *); /* {Prog ptyopen} */
 #ifdef TIOCGWINSZ
-pid_t pty_fork(int *, char *, int, const struct termios *,
+pid_t pty_fork(int *,
+               char *,
+               int,
+               const struct termios *,
                const struct winsize *); /* {Prog ptyfork} */
 #endif
 

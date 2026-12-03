@@ -74,7 +74,9 @@ static char *searchdir(const char *dirname, const struct stat *fdstatp) {
         if (dirp == nullptr) {
             break;
         }
-        snprintf(pathname + devlen, sizeof(pathname) - devlen, "%s",
+        snprintf(pathname + devlen,
+                 sizeof(pathname) - devlen,
+                 "%s",
                  dirp->d_name);
 
         /*

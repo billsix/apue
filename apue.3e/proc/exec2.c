@@ -11,7 +11,10 @@ int main(void) {
     if (pid < 0) {
         err_sys("fork error");
     } else if (pid == 0) { /* child */
-        if (execl("/home/sar/bin/testinterp", "testinterp", "myarg1", "MY ARG2",
+        if (execl("/home/sar/bin/testinterp",
+                  "testinterp",
+                  "myarg1",
+                  "MY ARG2",
                   (char *)0) < 0) {
             err_sys("execl error");
         }

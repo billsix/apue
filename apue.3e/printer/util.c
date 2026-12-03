@@ -21,7 +21,8 @@
  *
  * LOCKING: none.
  */
-int getaddrlist(const char *host, const char *service,
+int getaddrlist(const char *host,
+                const char *service,
                 struct addrinfo **ailistpp) {
     const struct addrinfo hint = {
         .ai_flags = AI_CANONNAME,
@@ -51,7 +52,10 @@ static char *scan_configfile(const char *keyword) {
         log_sys("can't open %s", CONFIG_FILE);
     }
     char pattern[MAXFMTLEN];
-    snprintf(pattern, sizeof(pattern), "%%%ds %%%ds", MAXKWLEN - 1,
+    snprintf(pattern,
+             sizeof(pattern),
+             "%%%ds %%%ds",
+             MAXKWLEN - 1,
              MAXCFGLINE - 1);
     bool match = false;
     char line[MAXCFGLINE];

@@ -2,7 +2,9 @@
 #include <errno.h>      /* for errno */
 #include <sys/socket.h> /* for socket, bind, listen, struct sockaddr, socklen_t, SOCK_STREAM, SOCK_SEQPACKET */
 
-int initserver(int type, const struct sockaddr *addr, socklen_t alen,
+int initserver(int type,
+               const struct sockaddr *addr,
+               socklen_t alen,
                int qlen) {
     const int fd = socket(addr->sa_family, type, 0);
     if (fd < 0) {

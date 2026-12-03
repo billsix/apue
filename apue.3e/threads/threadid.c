@@ -11,8 +11,11 @@ pthread_t ntid;
 void printids(const char *s) {
     const pid_t pid = getpid();
     const pthread_t tid = pthread_self();
-    printf("%s pid %lu tid %lu (0x%lx)\n", s, (unsigned long)pid,
-           (unsigned long)tid, (unsigned long)tid);
+    printf("%s pid %lu tid %lu (0x%lx)\n",
+           s,
+           (unsigned long)pid,
+           (unsigned long)tid,
+           (unsigned long)tid);
 }
 
 void *thr_fn([[maybe_unused]] void *arg) {

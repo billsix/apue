@@ -12,8 +12,11 @@ static void sig_hup([[maybe_unused]] int signo) {
 }
 
 static void pr_ids(const char *name) {
-    printf("%s: pid = %ld, ppid = %ld, pgrp = %ld, tpgrp = %ld\n", name,
-           (long)getpid(), (long)getppid(), (long)getpgrp(),
+    printf("%s: pid = %ld, ppid = %ld, pgrp = %ld, tpgrp = %ld\n",
+           name,
+           (long)getpid(),
+           (long)getppid(),
+           (long)getpgrp(),
            (long)tcgetpgrp(STDIN_FILENO));
     fflush(stdout);
 }
