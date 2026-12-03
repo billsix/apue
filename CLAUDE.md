@@ -87,7 +87,11 @@ need a TTY/stdin and aren't auto-tested.
 ## Conventions
 
 - Clang-format: Google style, 80 cols, pointer-right, **`SortIncludes: Never`** (include
-  order is curated — see `tasks/archive/2026/05/04/01-header-inlining.md`).
+  order is curated — see `tasks/archive/2026/05/04/01-header-inlining.md`), and one
+  argument per line when a call or declaration does not fit (the fleet keys).
+  `make format` mounts the root `.clang-format` over the copy baked into the image.
+  `musl/` is third-party and never formatted (`musl/.clang-format` holds
+  `DisableFormat: true`).
 - **Modernize to modern C (C23)**, not textbook-faithful transcription: apply the shared
   standard
   `github.com/billsix/runClaudeInContainer:tasks/reference/c-coding-standard.md`
