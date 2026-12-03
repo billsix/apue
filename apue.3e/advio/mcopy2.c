@@ -47,8 +47,12 @@ int main(int argc, char *argv[]) {
         if (src == MAP_FAILED) {
             err_sys("mmap error for input");
         }
-        void *const dst = mmap(nullptr, copysz, PROT_READ | PROT_WRITE,
-                               MAP_SHARED, fdout, fsz);
+        void *const dst = mmap(nullptr,
+                               copysz,
+                               PROT_READ | PROT_WRITE,
+                               MAP_SHARED,
+                               fdout,
+                               fsz);
         if (dst == MAP_FAILED) {
             err_sys("mmap error for output");
         }

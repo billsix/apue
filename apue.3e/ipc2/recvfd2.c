@@ -31,7 +31,8 @@ static struct cmsghdr *cmptr = nullptr; /* malloc'ed first time */
  * received is passed to (*userfunc)(STDERR_FILENO, buf, nbytes).
  * We have a 2-byte protocol for receiving the fd from send_fd().
  */
-int recv_ufd(int fd, uid_t *uidptr,
+int recv_ufd(int fd,
+             uid_t *uidptr,
              ssize_t (*userfunc)(int, const void *, size_t)) {
     char buf[MAXLINE];
     struct iovec iov[1];
@@ -93,7 +94,8 @@ int recv_ufd(int fd, uid_t *uidptr,
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wsign-compare"
                     for (struct cmsghdr *cmp = CMSG_FIRSTHDR(&msg);
-                         cmp != nullptr; cmp = CMSG_NXTHDR(&msg, cmp)) {
+                         cmp != nullptr;
+                         cmp = CMSG_NXTHDR(&msg, cmp)) {
                         if (cmp->cmsg_level != SOL_SOCKET) {
                             continue;
                         }

@@ -15,7 +15,8 @@ char array[ARRAY_SIZE]; /* uninitialized data = bss */
 int main(void) {
     int shmid;
 
-    printf("array[] from %p to %p\n", (void *)&array[0],
+    printf("array[] from %p to %p\n",
+           (void *)&array[0],
            (void *)&array[ARRAY_SIZE]);
     printf("stack around %p\n", (void *)&shmid);
 
@@ -33,7 +34,8 @@ int main(void) {
     if (shmptr == (void *)-1) {
         err_sys("shmat error");
     }
-    printf("shared memory attached from %p to %p\n", (void *)shmptr,
+    printf("shared memory attached from %p to %p\n",
+           (void *)shmptr,
            (void *)shmptr + SHM_SIZE);
 
     if (shmctl(shmid, IPC_RMID, nullptr) < 0) {

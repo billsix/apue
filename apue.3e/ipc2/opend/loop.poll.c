@@ -83,7 +83,8 @@ void loop(void) {
                 } else if (nread == 0) {
                 hungup:
                     /* the client closed the connection */
-                    log_msg("closed: uid %d, fd %d", client[i].uid,
+                    log_msg("closed: uid %d, fd %d",
+                            client[i].uid,
                             pollfd[i].fd);
                     client_del(pollfd[i].fd);
                     close(pollfd[i].fd);

@@ -34,7 +34,10 @@ int cli_conn(const char *name) {
 
     /* fill socket address structure with our address */
     un.sun_family = AF_UNIX;
-    snprintf(un.sun_path, sizeof(un.sun_path), "%s%05ld", CLI_PATH,
+    snprintf(un.sun_path,
+             sizeof(un.sun_path),
+             "%s%05ld",
+             CLI_PATH,
              (long)getpid());
     printf("file is %s\n", un.sun_path);
     int len = offsetof(struct sockaddr_un, sun_path) + strlen(un.sun_path);

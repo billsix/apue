@@ -3,8 +3,11 @@
 
 #define MAXSLEEP 128
 
-int connect_retry(int domain, int type, int protocol,
-                  const struct sockaddr *addr, socklen_t alen) {
+int connect_retry(int domain,
+                  int type,
+                  int protocol,
+                  const struct sockaddr *addr,
+                  socklen_t alen) {
     /*
      * Try to connect with exponential backoff.
      */

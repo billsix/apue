@@ -588,21 +588,35 @@ static void _db_writedat(DB *db, const char *data, off_t offset, int whence) {
  * this function to set the datoff and datlen fields in the
  * DB structure, which we need to write the index record.
  */
-static void _db_writeidx(DB *db, const char *key, off_t offset, int whence,
+static void _db_writeidx(DB *db,
+                         const char *key,
+                         off_t offset,
+                         int whence,
                          off_t ptrval) {
     db->ptrval = ptrval;
     if (ptrval < 0 || ptrval > PTR_MAX) {
         err_quit("_db_writeidx: invalid ptr: %d", ptrval);
     }
-    snprintf(db->idxbuf, IDXLEN_MAX + 2, "%s%c%lld%c%ld\n", key, SEP,
-             (long long)db->datoff, SEP, (long)db->datlen);
+    snprintf(db->idxbuf,
+             IDXLEN_MAX + 2,
+             "%s%c%lld%c%ld\n",
+             key,
+             SEP,
+             (long long)db->datoff,
+             SEP,
+             (long)db->datlen);
     const int len = strlen(db->idxbuf);
     if (len < IDXLEN_MIN || len > IDXLEN_MAX) {
         err_dump("_db_writeidx: invalid length");
     }
     char asciiptrlen[PTR_SZ + IDXLEN_SZ + 1];
-    snprintf(asciiptrlen, sizeof(asciiptrlen), "%*lld%*d", PTR_SZ,
-             (long long)ptrval, IDXLEN_SZ, len);
+    snprintf(asciiptrlen,
+             sizeof(asciiptrlen),
+             "%*lld%*d",
+             PTR_SZ,
+             (long long)ptrval,
+             IDXLEN_SZ,
+             len);
 
     /*
      * If we're appending, we have to lock before doing the lseek
@@ -610,7 +624,9 @@ static void _db_writeidx(DB *db, const char *key, off_t offset, int whence,
      * overwriting an existing record, we don't have to lock.
      */
     if (whence == SEEK_END) { /* we're appending */
-        if (writew_lock(db->idxfd, ((db->nhash + 1) * PTR_SZ) + 1, SEEK_SET,
+        if (writew_lock(db->idxfd,
+                        ((db->nhash + 1) * PTR_SZ) + 1,
+                        SEEK_SET,
                         0) < 0) {
             err_dump("_db_writeidx: writew_lock error");
         }

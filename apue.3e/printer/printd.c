@@ -203,7 +203,9 @@ int main(int argc, [[maybe_unused]] char *argv[]) {
                 if (sockfd < 0) {
                     log_ret("accept failed");
                 }
-                pthread_create(&tid, nullptr, client_thread,
+                pthread_create(&tid,
+                               nullptr,
+                               client_thread,
                                (void *)((long)sockfd));
             }
         }
@@ -378,7 +380,11 @@ void build_qonstart(void) {
          * Read the request structure.
          */
         char fname[FILENMSZ];
-        snprintf(fname, sizeof(fname), "%s/%s/%s", SPOOLDIR, REQDIR,
+        snprintf(fname,
+                 sizeof(fname),
+                 "%s/%s/%s",
+                 SPOOLDIR,
+                 REQDIR,
                  entp->d_name);
         int fd = open(fname, O_RDONLY);
         if (fd < 0) {
@@ -396,7 +402,11 @@ void build_qonstart(void) {
             close(fd);
             log_msg("build_qonstart: can't read %s: %s", fname, strerror(err));
             unlink(fname);
-            snprintf(fname, sizeof(fname), "%s/%s/%s", SPOOLDIR, DATADIR,
+            snprintf(fname,
+                     sizeof(fname),
+                     "%s/%s/%s",
+                     SPOOLDIR,
+                     DATADIR,
                      entp->d_name);
             unlink(fname);
             continue;
@@ -450,7 +460,8 @@ void *client_thread(void *arg) {
     if (fd < 0) {
         res.jobid = 0;
         res.retcode = htonl(errno);
-        log_msg("client_thread: can't create %s: %s", name,
+        log_msg("client_thread: can't create %s: %s",
+                name,
                 strerror(res.retcode));
         snprintf(res.msg, sizeof(res.msg), "%s", strerror(res.retcode));
         writen(sockfd, &res, sizeof(struct printresp));
@@ -483,7 +494,8 @@ void *client_thread(void *arg) {
             } else {
                 res.retcode = htonl(EIO);
             }
-            log_msg("client_thread: can't write %s: %s", name,
+            log_msg("client_thread: can't write %s: %s",
+                    name,
                     strerror(res.retcode));
             close(fd);
             snprintf(res.msg, sizeof(res.msg), "%s", strerror(res.retcode));
@@ -504,7 +516,8 @@ void *client_thread(void *arg) {
     if (fd < 0) {
         res.jobid = 0;
         res.retcode = htonl(errno);
-        log_msg("client_thread: can't create %s: %s", name,
+        log_msg("client_thread: can't create %s: %s",
+                name,
                 strerror(res.retcode));
         snprintf(res.msg, sizeof(res.msg), "%s", strerror(res.retcode));
         writen(sockfd, &res, sizeof(struct printresp));
@@ -520,7 +533,8 @@ void *client_thread(void *arg) {
         } else {
             res.retcode = htonl(EIO);
         }
-        log_msg("client_thread: can't write %s: %s", name,
+        log_msg("client_thread: can't write %s: %s",
+                name,
                 strerror(res.retcode));
         close(fd);
         snprintf(res.msg, sizeof(res.msg), "%s", strerror(res.retcode));
@@ -718,23 +732,31 @@ void *printer_thread([[maybe_unused]] void *arg) {
         snprintf(name, sizeof(name), "%s/%s/%d", SPOOLDIR, DATADIR, jp->jobid);
         const int fd = open(name, O_RDONLY);
         if (fd < 0) {
-            log_msg("job %d canceled - can't open %s: %s", jp->jobid, name,
+            log_msg("job %d canceled - can't open %s: %s",
+                    jp->jobid,
+                    name,
                     strerror(errno));
             free(jp);
             continue;
         }
         struct stat sbuf;
         if (fstat(fd, &sbuf) < 0) {
-            log_msg("job %d canceled - can't fstat %s: %s", jp->jobid, name,
+            log_msg("job %d canceled - can't fstat %s: %s",
+                    jp->jobid,
+                    name,
                     strerror(errno));
             free(jp);
             close(fd);
             continue;
         }
-        const int sockfd = connect_retry(AF_INET, SOCK_STREAM, 0,
-                                         printer->ai_addr, printer->ai_addrlen);
+        const int sockfd = connect_retry(AF_INET,
+                                         SOCK_STREAM,
+                                         0,
+                                         printer->ai_addr,
+                                         printer->ai_addrlen);
         if (sockfd < 0) {
-            log_msg("job %d deferred - can't contact printer: %s", jp->jobid,
+            log_msg("job %d deferred - can't contact printer: %s",
+                    jp->jobid,
                     strerror(errno));
             goto defer;
         }
@@ -754,12 +776,16 @@ void *printer_thread([[maybe_unused]] void *arg) {
             icp += offsetof(struct ipp_hdr, attr_group);
             *icp++ = TAG_OPERATION_ATTR;
             icp = add_option(icp, TAG_CHARSET, "attributes-charset", "utf-8");
-            icp = add_option(icp, TAG_NATULANG, "attributes-natural-language",
+            icp = add_option(icp,
+                             TAG_NATULANG,
+                             "attributes-natural-language",
                              "en-us");
             char str[64];
             snprintf(str, sizeof(str), "http://%s/ipp", printer_name);
             icp = add_option(icp, TAG_URI, "printer-uri", str);
-            icp = add_option(icp, TAG_NAMEWOLANG, "requesting-user-name",
+            icp = add_option(icp,
+                             TAG_NAMEWOLANG,
+                             "requesting-user-name",
                              jp->req.usernm);
             icp = add_option(icp, TAG_NAMEWOLANG, "job-name", jp->req.jobnm);
             const char *p;
@@ -780,17 +806,22 @@ void *printer_thread([[maybe_unused]] void *arg) {
              */
             char hbuf[HBUFSZ];
             char *hcp = hbuf;
-            snprintf(hcp, sizeof(hbuf) - (size_t)(hcp - hbuf),
+            snprintf(hcp,
+                     sizeof(hbuf) - (size_t)(hcp - hbuf),
                      "POST /ipp HTTP/1.1\r\n");
             hcp += strlen(hcp);
-            snprintf(hcp, sizeof(hbuf) - (size_t)(hcp - hbuf),
+            snprintf(hcp,
+                     sizeof(hbuf) - (size_t)(hcp - hbuf),
                      "Content-Length: %ld\r\n",
                      (long)sbuf.st_size + ilen + extra);
             hcp += strlen(hcp);
             strcpy(hcp, "Content-Type: application/ipp\r\n");
             hcp += strlen(hcp);
-            snprintf(hcp, sizeof(hbuf) - (size_t)(hcp - hbuf),
-                     "Host: %s:%d\r\n", printer_name, IPP_PORT);
+            snprintf(hcp,
+                     sizeof(hbuf) - (size_t)(hcp - hbuf),
+                     "Host: %s:%d\r\n",
+                     printer_name,
+                     IPP_PORT);
             hcp += strlen(hcp);
             *hcp++ = '\r';
             *hcp++ = '\n';
@@ -847,7 +878,11 @@ void *printer_thread([[maybe_unused]] void *arg) {
          */
         if (printer_status(sockfd, jp)) {
             unlink(name);
-            snprintf(name, sizeof(name), "%s/%s/%d", SPOOLDIR, REQDIR,
+            snprintf(name,
+                     sizeof(name),
+                     "%s/%s/%d",
+                     SPOOLDIR,
+                     REQDIR,
                      jp->jobid);
             unlink(name);
             free(jp);
@@ -1058,7 +1093,8 @@ int printer_status(int sfd, const struct job *jp) {
 out:
     free(bp);
     if (nr < 0) {
-        log_msg("jobid %d: error reading printer response: %s", jobid,
+        log_msg("jobid %d: error reading printer response: %s",
+                jobid,
                 strerror(errno));
     }
     return (success);

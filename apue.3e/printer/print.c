@@ -72,7 +72,10 @@ int main(int argc, char *argv[]) {
     }
 
     for (struct addrinfo *aip = ailist; aip != nullptr; aip = aip->ai_next) {
-        int sfd = connect_retry(AF_INET, SOCK_STREAM, 0, aip->ai_addr,
+        int sfd = connect_retry(AF_INET,
+                                SOCK_STREAM,
+                                0,
+                                aip->ai_addr,
                                 aip->ai_addrlen);
         if (sfd < 0) {
             err = errno;
@@ -87,7 +90,10 @@ int main(int argc, char *argv[]) {
 /*
  * Send a file to the printer daemon.
  */
-void submit_file(int fd, int sockfd, const char *fname, size_t nbytes,
+void submit_file(int fd,
+                 int sockfd,
+                 const char *fname,
+                 size_t nbytes,
                  bool text) {
     struct printreq req;
 
@@ -115,7 +121,9 @@ void submit_file(int fd, int sockfd, const char *fname, size_t nbytes,
          * Truncate the filename (+-5 accounts for the leading
          * four characters and the terminating null).
          */
-        snprintf(req.jobnm, sizeof(req.jobnm), "... %s",
+        snprintf(req.jobnm,
+                 sizeof(req.jobnm),
+                 "... %s",
                  &fname[len - JOBNM_MAX + 5]);
     } else {
         snprintf(req.jobnm, sizeof(req.jobnm), "%s", fname);
@@ -129,7 +137,8 @@ void submit_file(int fd, int sockfd, const char *fname, size_t nbytes,
         if (nw < 0) {
             err_sys("can't write to print server");
         } else {
-            err_quit("short write (%d/%d) to print server", nw,
+            err_quit("short write (%d/%d) to print server",
+                     nw,
                      sizeof(struct printreq));
         }
     }

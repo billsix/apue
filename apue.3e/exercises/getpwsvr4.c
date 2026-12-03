@@ -10,8 +10,8 @@ int main(void) /* Linux/Solaris version */
     if (ptr == nullptr) {
         err_sys("getspnam error");
     }
-    printf("sp_pwdp = %s\n", ptr->sp_pwdp == nullptr || ptr->sp_pwdp[0] == 0
-                                 ? "(null)"
-                                 : ptr->sp_pwdp);
+    printf("sp_pwdp = %s\n",
+           ptr->sp_pwdp == nullptr || ptr->sp_pwdp[0] == 0 ? "(null)"
+                                                           : ptr->sp_pwdp);
     exit(0);
 }

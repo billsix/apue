@@ -71,7 +71,10 @@ int main(int argc, char *argv[]) {
         if (ioctl(STDIN_FILENO, TIOCGWINSZ, (char *)&size) < 0) {
             err_sys("TIOCGWINSZ error");
         }
-        pid = pty_fork(&fdm, slave_name, sizeof(slave_name), &orig_termios,
+        pid = pty_fork(&fdm,
+                       slave_name,
+                       sizeof(slave_name),
+                       &orig_termios,
                        &size);
     } else {
         pid = pty_fork(&fdm, slave_name, sizeof(slave_name), nullptr, nullptr);

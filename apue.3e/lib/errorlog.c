@@ -96,13 +96,18 @@ void log_exit(int error, const char *fmt, ...) {
  * Print a message and return to caller.
  * Caller specifies "errnoflag" and "priority".
  */
-static void log_doit(int errnoflag, int error, int priority, const char *fmt,
+static void log_doit(int errnoflag,
+                     int error,
+                     int priority,
+                     const char *fmt,
                      va_list ap) {
     char buf[MAXLINE];
 
     vsnprintf(buf, MAXLINE - 1, fmt, ap);
     if (errnoflag) {
-        snprintf(buf + strlen(buf), MAXLINE - strlen(buf) - 1, ": %s",
+        snprintf(buf + strlen(buf),
+                 MAXLINE - strlen(buf) - 1,
+                 ": %s",
                  strerror(error));
     }
     snprintf(buf + strlen(buf), sizeof(buf) - strlen(buf), "\n");

@@ -45,7 +45,8 @@ void serve(int sockfd) {
             }
             close(clfd);
             execl("/usr/bin/uptime", "uptime", (char *)0);
-            syslog(LOG_ERR, "ruptimed: unexpected return from exec: %s",
+            syslog(LOG_ERR,
+                   "ruptimed: unexpected return from exec: %s",
                    strerror(errno));
         } else { /* parent */
             close(clfd);

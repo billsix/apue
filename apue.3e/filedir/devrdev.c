@@ -24,7 +24,8 @@ int main(int argc, char *argv[]) {
         if (S_ISCHR(buf.st_mode) || S_ISBLK(buf.st_mode)) {
             printf(" (%s) rdev = %d/%d",
                    (S_ISCHR(buf.st_mode)) ? "character" : "block",
-                   major(buf.st_rdev), minor(buf.st_rdev));
+                   major(buf.st_rdev),
+                   minor(buf.st_rdev));
         }
         printf("\n");
     }

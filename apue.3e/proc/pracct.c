@@ -47,12 +47,16 @@ int main(int argc, char *argv[]) {
     }
     struct acct acdata;
     while (fread(&acdata, sizeof(acdata), 1, fp) == 1) {
-        printf(FMT, (int)sizeof(acdata.ac_comm), (int)sizeof(acdata.ac_comm),
+        printf(FMT,
+               (int)sizeof(acdata.ac_comm),
+               (int)sizeof(acdata.ac_comm),
                acdata.ac_comm,
 #if defined(BSD)
-               acdata.ac_etime, acdata.ac_io,
+               acdata.ac_etime,
+               acdata.ac_io,
 #else
-               compt2ulong(acdata.ac_etime), compt2ulong(acdata.ac_io),
+               compt2ulong(acdata.ac_etime),
+               compt2ulong(acdata.ac_io),
 #endif
 #if defined(HAS_AC_STAT)
                (unsigned char)acdata.ac_stat,
