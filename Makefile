@@ -100,7 +100,7 @@ shell-exec: ## Run a script/command in the container env (no TTY): make shell-ex
 
 .PHONY: format
 format: image ## Format the C code
-	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(X_FLAGS_FOR_CONTAINER) \
@@ -133,7 +133,7 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 .PHONY: build
 build: image ## Configure + compile + test the meson build inside the container
-	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \

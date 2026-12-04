@@ -9,3 +9,6 @@
 
 # Reformat apue.3e with the one-argument-per-line clang-format (2026-12-03)
 3794da06b814897532beeb0425922b7db2e4cb1f
+
+# ruff format of the one Python script, before the trailing-comma pass
+ab88149f8bdb1809ef2f27aab45ee4283f19b2df

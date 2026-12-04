@@ -11,6 +11,7 @@ Paths in the log are build-relative (../chapter/file.c); resolved against the
 apue.3e tree located relative to this script. Idempotent: a parameter that
 already carries [[maybe_unused]] is skipped.
 """
+
 import re
 import sys
 import pathlib
@@ -50,7 +51,7 @@ for path, entries in sites.items():
             ins = delim + 1
             while ins < len(text) and text[ins] == " ":
                 ins += 1
-            if text[ins:ins + len(ATTR)] == ATTR:
+            if text[ins : ins + len(ATTR)] == ATTR:
                 continue  # already done
             text = text[:ins] + ATTR + text[ins:]
             changed += 1
