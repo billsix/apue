@@ -20,6 +20,9 @@ LOG = pathlib.Path(sys.argv[1])
 TREE = pathlib.Path(__file__).resolve().parents[3] / "apue.3e"
 BUILD = TREE / "build"
 
+# One -Wunused-parameter warning per line, e.g. "lib/foo.c:12:30: warning: unused
+# parameter 'argc' [-Wunused-parameter]": group 1 is the path, 2 the line, 3 the column,
+# 4 the parameter name.
 PAT = re.compile(
     r"^(\S+?):(\d+):(\d+): warning: .*parameter '([^']+)'.*\[-Wunused-parameter\]",
     re.M,

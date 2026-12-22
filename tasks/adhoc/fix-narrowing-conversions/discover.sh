@@ -16,10 +16,15 @@ data=tasks/adhoc/fix-narrowing-conversions/data
 mkdir -p "$data"
 status=0
 
+# The clang-tidy lines that hold "warning: " (the bugprone-narrowing-conversions
+# findings); sed strips the "../apue.3e/" prefix so each path is relative to apue.3e/.
 make -s shell-exec CMD="cd /apue/apue.3e && run-clang-tidy -quiet -p /apue/build -j 16 -checks=-*,bugprone-narrowing-conversions 2>/dev/null | grep -E \"warning: \"" \
     | grep 'warning: ' | sed 's|^\.\./apue\.3e/||' | sort -u -t: -k1,1 -k2,2n \
     > "$data/clang-tidy-narrowing.txt" || status=1
 
+# The compiler lines that hold "warning: " (the -Wconversion and -Wsign-conversion
+# findings); sed strips a "../apue.3e/" or "../../apue/apue.3e/" prefix so each path is
+# relative to apue.3e/.
 make -s shell-exec CMD="cd /apue/apue.3e && meson setup /tmp/bconv --native-file native-linux.ini -Dwerror=false -Dc_args=\"-Wconversion -Wsign-conversion\" >/dev/null 2>&1; meson compile -C /tmp/bconv 2>&1 | grep -E \"warning: \"" \
     | grep 'warning: ' | sed 's|^\.\./apue\.3e/||; s|^\.\./\.\./apue/apue\.3e/||' | sort -u -t: -k1,1 -k2,2n \
     > "$data/compiler-wconversion.txt" || status=1

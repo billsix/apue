@@ -20,6 +20,9 @@ mapfile -t files < <(find "$tree" \( -name '*.c' -o -name '*.h' \) \
                        -not -path "$tree/build/*" | sort)
 
 for f in "${files[@]}"; do
+  # Each NULL in a comparison, assignment, argument list, return or conditional (e.g.
+  # "== NULL", "(NULL,", "return NULL;", "? NULL :") becomes nullptr; "\(" and "\)" are
+  # literal parentheses, "\?" a literal question mark.
   sed -i -E \
     -e 's/== NULL/== nullptr/g' \
     -e 's/!= NULL/!= nullptr/g' \
