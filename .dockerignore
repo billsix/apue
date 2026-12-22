@@ -1,0 +1,8 @@
+# Build context: the Dockerfile COPYs apue.3e/, musl/ and named files. Keep the
+# history, the vendored Emacs packages, image tars, build output and editor files out.
+.git
+**/elpa
+*.tar
+apue.3e/build
+**/#*#
+**/*~
