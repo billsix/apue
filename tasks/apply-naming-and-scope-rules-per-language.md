@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (Python, C, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (branch `naming-and-scope-2026-12-23`)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -75,7 +75,7 @@ This task keeps the repository's other shell scripts.
 
 ## Plan
 
-- [ ] Settle scope: list the trees that are the maintainer's own code, and write the
+- [x] Settle scope: list the trees that are the maintainer's own code, and write the
   excluded ones here with the reason.
 - [ ] Per language: run the survey, save its output under
   `tasks/adhoc/apply-naming-and-scope-rules-per-language/data/`, and read the leads.
@@ -87,7 +87,18 @@ This task keeps the repository's other shell scripts.
   type-check or build, tests), and record the result.
 - [ ] Write the done-record: what changed, what was left alone and why, per language.
 
-## Open questions
+## Scope and decisions
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+(Decided by the agent under the maintainer's go-ahead: William Emerison Six
+<billsix@gmail.com>, 2026-12-23.)
+
+1. **`musl/` is out:** a vendored library.
+2. **`apue.3e/` C:** commit `ebdbca0` holds the book's tarball. The maintainer rewrote
+   the declarations (C23, declare at first use, flattened conditions), so blame shows
+   his commits on most lines. The line is drawn by comparing each file's identifiers
+   with the tarball's: a name the tarball lacks is his, the rest are the book's.
+3. **`apue.3e/scripts/*.sh` and `apue.3e/tools/lint.sh` are in:** none is in the
+   tarball.
+4. **`tasks/adhoc/` is out:** the Python and shell files there are one-shot codemods of
+   finished work or a discovery command for another task.
+5. **`entrypoint/*.sh` is done** (2026-11-26, above).
