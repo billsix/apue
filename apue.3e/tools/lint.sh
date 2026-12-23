@@ -13,9 +13,8 @@
 # chain it); every file is still processed first (no fail-fast masking).
 set -uo pipefail
 
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-tree_root="$(dirname "$here")"
-cd "$tree_root"
+# The apue.3e tree root, one level above this script.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 build="${BUILD_DIR:-build}"
 if [ ! -f "$build/compile_commands.json" ]; then
