@@ -1,61 +1,32 @@
 # A make target that moves the vendored musl to a new version
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-24)
-
-**Priority:** 4
-
-**Difficulty:** 3
+**Status:** done 2026-12-24 (go-ahead: William Emerison Six <billsix@gmail.com>,
+2026-12-24)
 
 **Created:** 2026-12-23 (William Emerison Six <billsix@gmail.com>)
 
-## BLUF
+`make update-musl MUSL_REF=<version>` replaces `musl/` with that upstream release, and
+`musl/` went from 1.2.5 to 1.2.6 with it. The steps for the next release:
+`tasks/reference/build-toolchain-musl-clang.md`, "Moving to a new musl release".
 
-Add `make update-musl MUSL_REF=<version>`, which replaces `musl/` with that upstream
-release, then use it to go from 1.2.5 to the current release. Done means: running it
-with the present version leaves `git status musl` clean, the bump is a commit of its
-own, and `make image` passes on it.
+## Request (William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
-## Context
+"apue, look at how we vendor source in other projects or in our configuration, and
+update apue to be able to update musl dependency to a new version." Decided 2026-12-24:
+the source is musl's own release tarballs, not the `kraj/musl` mirror that `musl/` came
+from, and the bump is part of the task.
 
-- **The request (William Emerison Six <billsix@gmail.com>, 2026-12-23):** "apue, look at
-  how we vendor source in other projects or in our configuration, and update apue to be
-  able to update musl dependency to a new version."
-- **What is here:** `musl/` is musl 1.2.5, added by commit `4dcffa3` (2026-01-09) from
-  `https://github.com/kraj/musl`, a mirror. The one local file in it is
-  `musl/.clang-format`, which turns formatting off. The Dockerfile copies `musl/` in and
-  builds it with `clang -g -O0`, so a debugger can step into libc; nothing records how
-  to replace it.
-- **How the other projects do it** (github.com/billsix/runClaudeInContainer
-  `tasks/reference/vendoring-third-party-source-deps.md`): a host-run
-  `tools/update-<dep>.sh`, a documented `make update-<dep> <DEP>_REF=<ref>`, a check
-  that updating to the present version changes nothing, and one commit per bump titled
-  `<dep> <version>`. The nearest example is github.com/billsix/spimulator
-  `tools/update-libedit.sh`, which also unpacks a release tarball.
-- github.com/billsix/spimulator `tasks/vendored-musl-for-debugging.md` needs the same
-  recipe for its own copy. Whichever is done first, write the script so the other can
-  use it.
-- **Read first:** `tasks/reference/build-toolchain-musl-clang.md`.
+## What was done
 
-## Plan
+- `tools/update-musl.sh`, on the pattern of github.com/billsix/spimulator
+  `tools/update-libedit.sh`. It writes `musl/.clang-format` again, and prints the
+  tarball's SHA-512; it does not check the PGP signature. musl.libc.org timed out on
+  many connections, so it retries.
+- Run with 1.2.5, it changed only the comment in `musl/.clang-format`: the mirror's tree
+  was the release's.
+- The bump is a commit of its own, `musl 1.2.6`; both releases' SHA-512 are the ones
+  Fedora's package records. Nothing in `WHATSNEW` asked for a change in the examples.
 
-1. `tools/update-musl.sh <version>`: download the release tarball from musl's own site
-   (`https://musl.libc.org/releases/musl-<version>.tar.gz`), over anonymous HTTPS, and
-   replace `musl/` with it. apue vendors one dependency, so one script without the
-   shared helper is enough.
-   - It must put `musl/.clang-format` back, with the new version in its comment.
-   - Check the tarball: the site publishes a `.asc` signature beside each release. Say
-     in the script what is checked and what is not.
-2. `make update-musl MUSL_REF=<version>`, with a usage line when the variable is empty.
-3. Run it with 1.2.5 and read the difference. The mirror's tree may not equal the
-   release tarball (the tarball has no `.gitignore` or `.mailmap`, for instance); commit
-   that change by itself, so the bump's diff is upstream's alone.
-4. Bump to the current release (Fedora 45 packages 1.2.6), commit it as `musl <version>`
-   and read upstream's `WHATSNEW` for behaviour changes.
-5. `make image`: it builds musl and runs `meson test`. Then step from an example into a
-   libc function with lldb in `make shell`.
-6. Update `CLAUDE.md`, `README.md` and `tasks/reference/build-toolchain-musl-clang.md`.
-
-## Decided (William Emerison Six <billsix@gmail.com>, 2026-12-24)
-
-1. The source is musl's own release tarballs, not the `kraj/musl` mirror.
-2. The bump to the current release is part of this task.
+**Checked:** `make image` (musl, every example, `meson test`: 8 of 8), then lldb and gdb
+each stopped in musl's `vfprintf` from `intro/hello`, stepped, and showed its source.
+Inside the agent's sandbox lldb needs `settings set target.disable-aslr false`.
