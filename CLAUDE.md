@@ -127,6 +127,9 @@ Also proposed: `tasks/extract-dnf-install-into-bind-mounted-install-scripts.md` 
 the inline `dnf install` lists into host-runnable `entrypoint/0N-install-*.sh` scripts,
 bind-mounted at build.
 
+Also proposed: `tasks/update-musl-target.md` — `make update-musl MUSL_REF=…`, and the
+bump from 1.2.5.
+
 In flight: `tasks/modernization-parity-with-gltron.md` (proposed) — the gap list
 bringing apue to parity with gltron's 2026-10-17 C sweep (double-`const`,
 `-Wpedantic`/`-Wsign-conversion`, a gcc build lane, `[[nodiscard]]`/`[[fallthrough]]`,
