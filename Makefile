@@ -70,6 +70,11 @@ image: ## Build podman image to run the examples
                          .
 
 
+.PHONY: update-musl
+update-musl: ## Replace musl/ with an upstream release: make update-musl MUSL_REF=1.2.6
+	@[ -n "$(MUSL_REF)" ] || { echo 'usage: make update-musl MUSL_REF=<version, e.g. 1.2.6>'; exit 2; }
+	bash tools/update-musl.sh "$(MUSL_REF)"
+
 # --- shell / shell-exec share ONE container invocation, defined here so the two
 # targets can never drift. Scoped to this pair ONLY. See runClaudeInContainer
 # tasks/add-shell-exec-target.md. NOTE: only apue.3e is mounted (not the whole
