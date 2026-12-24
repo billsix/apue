@@ -33,8 +33,10 @@ transcription of the book.
   (`intro/`, `fileio/`, `proc/`, `signals/`, `threads/`, `sockets/`, `ipc1/`, `ipc2/`,
   …), each with its own `meson.build`. `native-linux.ini` / `native-macos.ini` are the
   Meson native files.
-- `musl/` — vendored musl + its own Make; built into the image with `clang -g -O0` and
-  installed to `/apue/musl/bldInstall` (a debuggable libc).
+- `musl/` — vendored musl 1.2.6, the upstream release tarball; built into the image with
+  `clang -g -O0` and installed to `/apue/musl/bldInstall` (a debuggable libc). Replace
+  it with another release with `make update-musl MUSL_REF=<version>`
+  (`tools/update-musl.sh`), never by hand.
 - `entrypoint/` — `shell.sh` (`set -e`, cd `/apue`, `exec bash "$@"` — powers
   `make shell` and its batch twin `make shell-exec`) and `dotfiles/` (`.extrabashrc`
   puts musl-clang on `PATH`; `.lldbinit` disables ASLR + shows breakpoint context).
@@ -57,6 +59,8 @@ Fedora-45 + podman, the usual family template. `make` targets:
 - `make build` — inside the container:
   `meson setup build --native-file native-linux.ini && meson compile -C build && meson test -C build`.
 - `make format` — clang-format all `apue.3e` C.
+- `make update-musl MUSL_REF=<version>` — *(host)* replace `musl/` with an upstream
+  release; commit it as `musl <version>`, then `make image`.
 - `make update-emacs-packages` — refresh the vendored Emacs packages
   (`entrypoint/dotfiles/.emacs.d/elpa/`): rebuilds the image, reinstalls from MELPA,
   strips `*.elc`/`*.eln`, stages the `.el` sources. Needs network.
@@ -126,9 +130,6 @@ port, musl-clang warning suppression — all done) live under `tasks/archive/202
 Also proposed: `tasks/extract-dnf-install-into-bind-mounted-install-scripts.md` — move
 the inline `dnf install` lists into host-runnable `entrypoint/0N-install-*.sh` scripts,
 bind-mounted at build.
-
-Also proposed: `tasks/update-musl-target.md` — `make update-musl MUSL_REF=…`, and the
-bump from 1.2.5.
 
 In flight: `tasks/modernization-parity-with-gltron.md` (proposed) — the gap list
 bringing apue to parity with gltron's 2026-10-17 C sweep (double-`const`,

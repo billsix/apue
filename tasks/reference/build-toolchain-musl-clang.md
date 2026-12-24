@@ -36,6 +36,23 @@ library.
   a `--wipe`-if-exists reconfigure; the musl-clang bin is put on `PATH` at runtime via
   `.extrabashrc`.
 
+## Moving to a new musl release
+
+`musl/` is musl 1.2.6, the release tarball from musl.libc.org, plus one file of ours,
+`musl/.clang-format`, which keeps formatters out. `git log --oneline -- musl` is the
+history of its versions.
+
+1. `[HOST] make update-musl MUSL_REF=<version>` (`tools/update-musl.sh`) replaces the
+   whole tree. The site does not always answer, so it retries.
+2. Compare the SHA-512 it prints with one published elsewhere, such as Fedora's
+   (`https://src.fedoraproject.org/rpms/musl/raw/rawhide/f/sources`). The script does
+   not check the release's PGP signature.
+3. Read `musl/WHATSNEW` for changes in behaviour.
+4. Commit `musl/` alone, as `musl <version>`, then `make image`: it builds musl and the
+   examples and runs `meson test`.
+
+Running it with the present version changes nothing.
+
 ## Why this matters for the sanitizer gate (the actionable connection)
 
 The link wrapper links **only musl `-lc` with `-nostdlib`** (`ld.musl-clang.in`).

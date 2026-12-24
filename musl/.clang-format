@@ -1,4 +1,4 @@
-# Third-party code (musl libc v1.2.5, github.com/kraj/musl): never reformat it, so it stays diffable
+# Third-party code (musl 1.2.6, musl.libc.org): never reformat it, so it stays diffable
 # against upstream. clang-format reads the nearest .clang-format, so this
 # also covers an editor or a by-hand run.
 DisableFormat: true

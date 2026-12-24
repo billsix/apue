@@ -37,6 +37,12 @@ musl headers. To refresh the vendored packages:
 make update-emacs-packages   # reinstall the Emacs packages from MELPA (needs network)
 ```
 
+To move to another musl release (on the host, needs network), then rebuild the image:
+
+```sh
+make update-musl MUSL_REF=1.2.6
+```
+
 `USE_EMACS=0` builds a C-only image without Emacs. Details:
 `tasks/archive/2026/10/20/port-emacs-lsp-from-craft.md`.
 
