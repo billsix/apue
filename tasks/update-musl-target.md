@@ -1,6 +1,6 @@
 # A make target that moves the vendored musl to a new version
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-24)
 
 **Priority:** 4
 
@@ -55,9 +55,7 @@ own, and `make image` passes on it.
    libc function with lldb in `make shell`.
 6. Update `CLAUDE.md`, `README.md` and `tasks/reference/build-toolchain-musl-clang.md`.
 
-## Open questions
+## Decided (William Emerison Six <billsix@gmail.com>, 2026-12-24)
 
-1. Should the source be musl's own release tarballs instead of the `kraj/musl` mirror?
-   Recommended: yes.
-2. Should this task include the bump itself, and not only the target? Recommended: yes,
-   since the bump is what tests the target.
+1. The source is musl's own release tarballs, not the `kraj/musl` mirror.
+2. The bump to the current release is part of this task.
